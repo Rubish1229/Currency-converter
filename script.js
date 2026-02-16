@@ -1,8 +1,11 @@
 const BASE_URL =
-  "https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/usd/inr.json";
+  "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies";
 
 let dropdowns=document.querySelectorAll(".dropdown select");
 let btn=document.querySelector("form button");
+let msg=document.querySelector(".msg");
+let formCurr=document.querySelector(".from select");
+let toCurr=document.querySelector(".to select");
 
 
 
@@ -37,7 +40,7 @@ const updateFlag=(element)=>{
 
 }
 
-btn.addEventListener("click",(evt)=>{
+btn.addEventListener("click",async(evt)=>{
     evt.preventDefault();
     let amount=document.querySelector(".amount input");
     let amountValue=amount.value;
@@ -47,4 +50,23 @@ btn.addEventListener("click",(evt)=>{
         amountValue=1;
         amount.value="1";
     }
+
+
+    console.log(formCurr.value,toCurr.value);
+
+   const URL = `${BASE_URL}/${formCurr.value.toLowerCase()}.json`;
+
+    let response=await fetch(URL);
+    // console.log(response);
+    let data=await response.json();
+    // console.log(data);
+    let rate = data[formCurr.value.toLowerCase()][toCurr.value.toLowerCase()];
+    // console.log(rate);
+
+
+    let finalAmount=(amountValue*rate).toFixed(3);
+
+    msg.innerText=`${amountValue} ${formCurr.value}=${finalAmount} ${toCurr.value}`
+
 })
+
